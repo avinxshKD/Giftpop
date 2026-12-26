@@ -1,0 +1,43 @@
+.timer { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin: 16px 0 8px; width: min(100%, 415px) }
+.timer span { display: grid; justify-items: center; border: 1px solid var(--border); border-radius: 8px; background: #ffffff7a; padding: 12px 0; font-size: 12px; font-weight: 650; color: var(--muted) }
+.timer b { font: 600 clamp(28px, 4vw, 44px)/1.1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.04em; color: var(--ink) }
+.pile, .not-found, .reveal { width: min(92%, 920px); margin: auto; text-align: center; padding: 6vh 0 50px; display: grid; gap: 18px; grid-template-columns: 100%; justify-items: center }
+:is(.pile, .wrapped) .primary { overflow-wrap: anywhere; min-width: 0; padding: 10px 20px; height: auto }
+.pile .timer { margin-inline: auto }
+.grid { display: flex; flex-wrap: wrap; justify-content: center; width: 100%; margin: 0 auto }
+.grid a { width: clamp(114px, 27vw, 200px); transition: transform .25s; filter: drop-shadow(0 9px 6px #7f580d1a) }
+.grid a:nth-child(odd) { transform: rotate(-5deg) }
+.grid a:nth-child(even) { transform: rotate(5deg) }
+.grid a:hover { transform: translateY(-8px) scale(1.06) }
+.pile-actions { width: min(100%, 415px); min-width: 0 }
+.pile-actions .share { margin-top: 16px }
+.pile-actions .share .primary { background: #fffdf6; color: var(--ink); border: 1.5px solid var(--border); box-shadow: none }
+.not-found, .reveal { max-width: 590px; padding-top: 4vh }
+.not-found .primary, .reveal .primary { width: min(340px, 100%) }
+.reveal { gap: 14px; animation: arrive .42s ease-out both }
+.reveal .kicker { overflow-wrap: anywhere; max-width: 100% }
+.prize { width: 152px; height: 152px; background: #fffbf1; border: 1px solid #d3ba89; border-radius: 50%; display: grid; place-items: center; justify-content: center; margin-bottom: 10px }
+.prize .present { height: 94px }
+.prize .lambo { height: 74px }
+.reveal blockquote { font: italic 400 28px/1.32 var(--display); margin: 15px 0; white-space: pre-wrap; overflow-wrap: anywhere; max-width: 100% }
+.fortune { border-radius: 9px; background: #eae3d4; padding: 22px; margin: 10px auto; font-size: 17px; max-width: 450px }
+.fortune h3 { display: flex; align-items: center; justify-content: center; gap: 8px; letter-spacing: -.03em; font-size: 20px; margin-bottom: 10px }
+.anonymous { font-size: 14px }
+.confetti { pointer-events: none; position: fixed; inset: 0; overflow: hidden; z-index: 10 }
+.confetti i { position: absolute; left: 50%; top: 50%; height: 18px; width: 10px; background: #b09556; animation: burst 1.7s ease-out var(--delay) both }
+.confetti i:nth-child(2n) { background: var(--wine) }
+.confetti i:nth-child(3n) { background: #94845d }
+.confetti i:nth-child(5n) { background: #e8d0a3 }
+@keyframes burst {
+  0% { opacity: 0 }
+  5% { opacity: 1 }
+  36% { transform: translate(var(--x),var(--y)) rotate(var(--turn)); animation-timing-function: ease-in }
+  100% { transform: translate(var(--x),60vh) rotate(710deg); opacity: 0 }
+}
+@keyframes arrive { from { opacity: .3; transform: translateY(25px) scale(.93) } }
+@media (max-width: 800px) {
+  .wrapped .hint, .wrapped .timer { justify-content: center; margin-inline: auto }
+  .timer { gap: 7px }
+  .reveal { padding-top: 12px }
+  .grid a { min-width: 0; width: 32% }
+}

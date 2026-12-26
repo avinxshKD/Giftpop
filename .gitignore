@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.open-next/
+.wrangler/
+.preview/
+*.tsbuildinfo
+*.sqlite*
+next-env.d.ts
+.env*
+.dev.vars*
+*.log
+AGENTS.md

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "giftpop",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "vars": { "GIFT_STORAGE": "d1" },
+  "d1_databases": [
+    { "binding": "GIFTS", "database_name": "giftpop-gifts", "database_id": "3140317d-4d1f-4152-be41-5d25281eaa27" }
+  ],
+  "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "giftpop" }],
+  "ratelimits": [
+    { "name": "GIFT_LIMIT", "namespace_id": "2701", "simple": { "limit": 20, "period": 60 } },
+    { "name": "INBOX_LIMIT", "namespace_id": "2702", "simple": { "limit": 10, "period": 60 } }
+  ],
+  "kv_namespaces": [{ "binding": "NEXT_INC_CACHE_KV", "id": "72c19b2d08054f15878afbafc5a976a6" }],
+  "observability": { "enabled": true }
+}

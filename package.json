@@ -1,0 +1,43 @@
+{
+  "name": "giftpop",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "artwork": "tsx scripts/artwork.ts",
+    "dev": "next dev --webpack --hostname 127.0.0.1 --port 3027",
+    "build": "next build --webpack",
+    "start": "next start --hostname 127.0.0.1 --port 3027",
+    "worker:build": "opennextjs-cloudflare build",
+    "preview": "npm run worker:build && opennextjs-cloudflare preview",
+    "deploy": "npm run worker:build && opennextjs-cloudflare deploy",
+    "db:local": "wrangler d1 migrations apply giftpop-gifts --local",
+    "test": "tsx --test tests/*.test.ts",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/eb-garamond": "^6.0.0",
+    "@fontsource-variable/geist": "^6.0.0",
+    "@opennextjs/cloudflare": "^1.21.0",
+    "lucide-react": "^1.93.0",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261210.1",
+    "@fontsource/eb-garamond": "^5.3.1",
+    "@napi-rs/canvas": "^0.1.80",
+    "@next/swc-wasm-nodejs": "16.5.2",
+    "@types/node": "^24",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "^0.187.0",
+    "eslint": "^9",
+    "eslint-config-next": "16.5.2",
+    "tsx": "^4.23.16",
+    "typescript": "~5.9.3",
+    "wrangler": "^4.174.0"
+  }
+}
