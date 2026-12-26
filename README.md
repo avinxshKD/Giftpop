@@ -2,9 +2,11 @@
 
 Wrap a New Year's gift for someone. It stays locked until midnight on January 1, 2027, in their own time zone.
 
-Live: https://giftpop.gitworth.workers.dev
+Live: https://gift-pop.pages.dev
 
 Next.js 16 on Cloudflare Workers through OpenNext. D1 stores gifts and inboxes, KV backs the Next cache.
+
+The `giftpop` Worker has no public URL. A Cloudflare Pages project (`front/`) serves the static files and passes every other request to the Worker through a service binding.
 
 ## Develop
 
@@ -26,6 +28,14 @@ npm run db:local
 npx wrangler dev --local --ip 127.0.0.1 --port 8787
 ```
 
+To run it behind the Pages front instead, build the front and start both from `front/`. The Pages config has to come first:
+
+```sh
+npx tsx scripts/pages.ts
+cd front
+npx wrangler pages dev --config wrangler.jsonc --config ../wrangler.jsonc --persist-to ../.wrangler/state --port 8788
+```
+
 ## Deploy
 
 ```sh
@@ -33,7 +43,7 @@ npx wrangler d1 migrations apply giftpop-gifts --remote
 npm run deploy
 ```
 
-Bindings are in `wrangler.jsonc`: the `GIFTS` database, the `NEXT_INC_CACHE_KV` namespace and two rate limiters.
+This deploys the Worker, then the Pages front. Bindings are in `wrangler.jsonc`: the `GIFTS` database, the `NEXT_INC_CACHE_KV` namespace and two rate limiters. `front/wrangler.jsonc` binds `APP` to the Worker.
 
 ## How it works
 
